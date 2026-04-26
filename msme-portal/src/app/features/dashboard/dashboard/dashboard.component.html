@@ -1,0 +1,111 @@
+<section class="dashboard-page">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <img src="assets/logo.svg" alt="MSME Logo" class="logo" />
+      <h1>MSME Dashboard</h1>
+    </div>
+
+    <div class="profile" (click)="keepMenuOpen($event)">
+      <button class="profile-btn" type="button" (click)="toggleProfileMenu()">
+        {{ (user?.username || 'U').charAt(0).toUpperCase() }}
+      </button>
+
+      <div class="profile-menu" *ngIf="isProfileOpen">
+        <p><strong>Email:</strong> {{ user?.email || '-' }}</p>
+        <p><strong>Role:</strong> {{ user?.userRole || '-' }}</p>
+        <p><strong>District:</strong> {{ user?.district || '-' }}</p>
+        <p><strong>Mandal:</strong> {{ user?.mandal || '-' }}</p>
+        <button type="button" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="filter-card">
+    <form [formGroup]="filterForm" (ngSubmit)="loadData()">
+      <mat-form-field class="filter-field compact-field" appearance="outline">
+        <mat-label>District</mat-label>
+        <mat-select formControlName="district" (selectionChange)="onDistrictChange()">
+          <mat-select-filter
+            [array]="districts"
+            [displayMember]="'districtName'"
+           
+            (filteredReturn)="onDistrictFilterChange($event)">
+          </mat-select-filter>
+          <mat-option *ngFor="let district of filteredDistricts" [value]="district.districtName">{{ district.districtName }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="filter-field compact-field" appearance="outline">
+        <mat-label>Mandal</mat-label>
+        <mat-select formControlName="mandal">
+          <mat-select-filter
+            [array]="availableMandals"
+            [displayMember]="'mandalName'"
+           
+            (filteredReturn)="onMandalFilterChange($event)">
+          </mat-select-filter>
+          <mat-option *ngFor="let mandal of filteredMandals" [value]="mandal.mandalName">{{ mandal.mandalName }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" class="filter-search-btn" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Loading...' : 'Search' }}
+      </button>
+    </form>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>District</th>
+            <th>Mandal</th>
+            <th *ngIf="showVillageColumn">Village</th>
+            <th>Target</th>
+            <th>Completed</th>
+            <th>Pending</th>
+            <th>New</th>
+            <th>Duplicated</th>
+            <th>Yet To Begin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of pagedRows; let i = index">
+            <td>{{ pageIndex * pageSize + i + 1 }}</td>
+            <td>{{ row.district }}</td>
+            <td>{{ row.mandal }}</td>
+            <td *ngIf="showVillageColumn">{{ row.village || '-' }}</td>
+            <td>{{ row.target }}</td>
+            <td>{{ row.completedMsmes }}</td>
+            <td>{{ row.pendingMsmes }}</td>
+            <td>{{ row.newMsmes }}</td>
+            <td>{{ row.duplicatedMsmes }}</td>
+            <td>{{ row.yetToBegin }}</td>
+          </tr>
+          <tr *ngIf="!isLoading && pagedRows.length === 0">
+            <td [attr.colspan]="showVillageColumn ? 10 : 9" class="empty">No data available. Select filters and click Search.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <label for="pageSize">Rows per page:</label>
+      <select id="pageSize" [value]="pageSize" (change)="changePageSize($any($event.target).value)">
+        <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+      </select>
+
+      <span>
+        {{ rows.length === 0 ? 0 : pageIndex * pageSize + 1 }}-
+        {{ math.min((pageIndex + 1) * pageSize, rows.length) }} of {{ rows.length }}
+      </span>
+
+      <button type="button" (click)="previousPage()" [disabled]="pageIndex === 0">Previous</button>
+      <button type="button" (click)="nextPage()" [disabled]="(pageIndex + 1) * pageSize >= rows.length">Next</button>
+    </div>
+  </div>
+</section>

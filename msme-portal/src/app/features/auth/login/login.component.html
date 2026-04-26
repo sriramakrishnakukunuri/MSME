@@ -1,0 +1,29 @@
+<section class="login-page">
+  <div class="login-card">
+    <div class="brand-block">
+      <img src="assets/logo.svg" alt="MSME Logo" class="brand-logo" />
+      <h1>MSME Dashboard</h1>
+      <p>Sign in to continue</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="Enter your email" />
+      <small *ngIf="loginForm.controls.email.invalid && loginForm.controls.email.touched">
+        Please enter a valid email.
+      </small>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Enter your password" />
+      <small *ngIf="loginForm.controls.password.invalid && loginForm.controls.password.touched">
+        Password is required.
+      </small>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</section>

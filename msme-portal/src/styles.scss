@@ -1,0 +1,68 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* Global dashboard filter styling for Angular Material and mat-select-filter */
+.dashboard-page .filter-card .mat-form-field {
+	min-width: 190px;
+}
+
+.dashboard-page .filter-card .mat-form-field-wrapper {
+	padding-bottom: 0;
+}
+
+.dashboard-page .filter-card .mat-form-field-infix {
+	min-height: 34px;
+	padding: 0.45em 0;
+	width: auto;
+}
+
+.dashboard-page .filter-card .mat-form-field-flex {
+	min-height: 34px;
+	align-items: center;
+}
+
+.dashboard-page .filter-card .mat-select-value,
+.dashboard-page .filter-card .mat-select-arrow,
+.dashboard-page .filter-card .mat-form-field-label {
+	font-size: 13px;
+}
+
+.dashboard-page .filter-card .mat-select-filter .mat-form-field {
+	width: 100%;
+	min-width: 100%;
+	margin: 0;
+}
+
+.dashboard-page .filter-card .mat-select-filter .mat-form-field-infix {
+	min-height: 32px;
+	padding: 0.35em 0;
+}
+
+.dashboard-page .filter-card .mat-select-filter input {
+	font-size: 13px;
+}
+
+.dashboard-page .filter-card .mat-option {
+	min-height: 36px;
+	line-height: 36px;
+	font-size: 13px;
+}
+
+.dashboard-page .filter-card .filter-search-btn {
+	height: 36px;
+	min-width: 86px;
+	padding: 0 16px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	align-self: center;
+	margin-bottom: 2px;
+	line-height: 36px;
+	background: #0f7f67;
+	color: #ffffff;
+}
+
+.dashboard-page .filter-card .filter-search-btn.mat-button-disabled,
+.dashboard-page .filter-card .filter-search-btn.mat-flat-button.mat-button-disabled {
+	background: #7cb9ab;
+	color: #ffffff;
+}
